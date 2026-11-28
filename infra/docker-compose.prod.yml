@@ -68,22 +68,10 @@ services:
     image: ${IMAGE_PREFIX:-ghcr.io/hunt3rboii/swafy}-api:${IMAGE_TAG:-latest}
     env_file: env/api.prod.env
     depends_on:
-      api-migrate:
-        condition: service_completed_successfully
       db:
         condition: service_healthy
       minio-init:
         condition: service_completed_successfully
-
-  # Apply schema changes once, before the API starts serving requests.
-  api-migrate:
-    image: ${IMAGE_PREFIX:-ghcr.io/hunt3rboii/swafy}-api:${IMAGE_TAG:-latest}
-    env_file: env/api.prod.env
-    command: ["alembic", "upgrade", "head"]
-    restart: "no"
-    depends_on:
-      db:
-        condition: service_healthy
 
   worker:
     <<: *restart
