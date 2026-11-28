@@ -27,3 +27,12 @@ export type AuthTokens = Schemas['AuthTokens'];
 export type AuthResponse = Schemas['AuthResponse'];
 export type RegisterRequest = Schemas['RegisterRequest'];
 export type LoginRequest = Schemas['LoginRequest'];
+
+// Reports (MOB-2).
+export type Category = Schemas['Category'];
+export type Report = Schemas['Report'];
+export type CreateReportRequest = Schemas['CreateReportRequest'];
+export type CreateReportResponse = Schemas['CreateReportResponse'];
+export type PresignedUpload = Schemas['PresignedUpload'];
+/** The photo types the API accepts: image/jpeg, image/png or image/webp. */
+export type PhotoContentType = Schemas['PhotoUploadRequest']['content_type'];
