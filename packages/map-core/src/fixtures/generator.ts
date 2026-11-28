@@ -2,6 +2,11 @@ import type { Category, MapReportCollection, MapReportFeature, ReportStatus } fr
 import { CATEGORIES, REPORT_STATUSES } from '../types';
 
 /**
+ * Fixed "now" used for `created_at`, so the fixtures are identical on every run.
+ */
+export const MOCK_REFERENCE_DATE = '2026-11-01T12:00:00.000Z';
+
+/**
  * Simple pseudo-random number generator for reproducible fixtures
  */
 function seededRandom(seed: number): () => number {
@@ -15,9 +20,15 @@ function seededRandom(seed: number): () => number {
 
 /**
  * Generates deterministic GeoJSON mock reports clustered around Greater Tunis.
+ * Same (count, seed, referenceDate) always gives exactly the same output.
  */
-export function generateMockReports(count: number, seed = 42): MapReportCollection {
+export function generateMockReports(
+  count: number,
+  seed = 42,
+  referenceDate: string = MOCK_REFERENCE_DATE,
+): MapReportCollection {
   const rand = seededRandom(seed);
+  const referenceMs = new Date(referenceDate).getTime();
 
   // Tunis center bounds: Lat ~ 36.75 - 36.88, Lon ~ 10.10 - 10.30
   const minLat = 36.75;
@@ -47,7 +58,7 @@ export function generateMockReports(count: number, seed = 42): MapReportCollecti
         id: featureId,
         category,
         status,
-        created_at: new Date(Date.now() - Math.floor(rand() * 86400000 * 14)).toISOString(),
+        created_at: new Date(referenceMs - Math.floor(rand() * 86400000 * 14)).toISOString(),
         confirmations_count: confirmations,
       },
     });

@@ -1,0 +1,33 @@
+{
+  "name": "@swafy/map-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SWAFY report map for web (MapLibre GL JS + React)",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "example": "cd example && npm install && npm run dev"
+  },
+  "dependencies": {
+    "@swafy/map-core": "file:../map-core"
+  },
+  "peerDependencies": {
+    "maplibre-gl": ">=6.5.0 <7",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "maplibre-gl": "^6.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "5.9.3"
+  }
+}
