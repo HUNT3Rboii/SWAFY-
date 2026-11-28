@@ -7,7 +7,7 @@ This package is a repository-aligned implementation proposal for issue [#7](http
 | BE-2 criterion | Package contents | Review status |
 |---|---|---|
 | FastAPI + `/health` | `apps/api/src/swafy_api/main.py`, `api/routes/health.py` | Implemented |
-| Alembic + PostGIS | `alembic.ini`, `migrations/env.py`, model metadata, GiST index | Framework and metadata implemented; initial revision reserved for Atallah |
+| Alembic + PostGIS | `alembic.ini`, `migrations/env.py`, `migrations/versions/0001_initial_be2_schema.py` | Initial PostGIS revision added; apply and validate it against PostgreSQL before merge |
 | Dockerfile | `apps/api/Dockerfile` | Implemented |
 | Users with roles | `models/user.py`, `models/enums.py` | Implemented |
 | Reports and required fields/photo keys | `models/report.py` | Implemented |
@@ -20,9 +20,9 @@ This package is a repository-aligned implementation proposal for issue [#7](http
 
 ## Submission gate
 
-**Do not close BE-2 yet.** The initial Alembic revision is intentionally absent because the issue states that only Atallah writes migrations. Once Atallah authors/reviews and commits the initial revision, apply it to PostGIS, run the API test suite, and verify the GiST index in PostgreSQL. The database-backed authentication routes are not usable until that migration is applied.
+**Submission gate:** Apply the initial Alembic revision to PostGIS, verify upgrade and downgrade/re-upgrade, confirm the GiST index, and run the API test suite before merge. The database-backed authentication routes are not usable until that migration is applied.
 
-The tests create their schema from SQLAlchemy metadata in a dedicated database whose name must contain `test`; the fixture refuses to run against the regular development database. This verifies the model mapping and endpoint behavior, but it is not a substitute for validating the owner-authored Alembic revision.
+The tests create their schema from SQLAlchemy metadata in a dedicated database whose name must contain `test`; the fixture refuses to run against the regular development database. This verifies the model mapping and endpoint behavior, but is not a substitute for applying and validating the Alembic revision.
 
 ## Architecture decisions
 

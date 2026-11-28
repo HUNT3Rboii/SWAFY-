@@ -5,9 +5,9 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from swafy_api import models  # noqa: F401 - register every model with Base.metadata
 from swafy_api.config import get_settings, normalize_database_url
 from swafy_api.db import Base
-from swafy_api import models  # noqa: F401 - register every model with Base.metadata
 
 config = context.config
 if config.config_file_name is not None:

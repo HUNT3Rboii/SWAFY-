@@ -1,8 +1,8 @@
-# BE-2 database migration handoff (for Atallah)
+# BE-2 database migration verification
 
-**Purpose:** implement the initial Alembic revision for BE-2 without creating a migration outside the repository's stated ownership rule.
+**Purpose:** track the initial Alembic revision's PostGIS and schema verification before BE-2 is merged.
 
-The BE-2 issue explicitly says: **Only Atallah writes migrations.** The API package provides the SQLAlchemy model metadata and Alembic environment. This note is the review checklist for the migration owner.
+The initial revision is `apps/api/migrations/versions/0001_initial_be2_schema.py`. The API models are the schema source of truth; use this checklist to validate the revision against PostGIS.
 
 ## Source of truth
 
@@ -46,7 +46,7 @@ The optional `suggested_category` column reuses the same PostgreSQL `report_cate
 - [ ] All table names, FK delete actions, unique constraints and enum values match model metadata.
 - [ ] The API auth tests pass after migration is applied.
 
-## Generate and review
+## Regenerate if the models change
 
 From `apps/api` with `PYTHONPATH=src` and `DATABASE_URL` configured:
 
