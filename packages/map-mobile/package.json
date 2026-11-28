@@ -1,0 +1,30 @@
+{
+  "name": "@swafy/map-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SWAFY report map for the mobile app (MapLibre React Native)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@swafy/map-core": "file:../map-core"
+  },
+  "peerDependencies": {
+    "@maplibre/maplibre-react-native": ">=11.5.1 <12",
+    "react": ">=19.1.0",
+    "react-native": ">=0.80.0"
+  },
+  "devDependencies": {
+    "@maplibre/maplibre-react-native": "11.5.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "~19.3.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "5.9.3"
+  }
+}
