@@ -33,6 +33,11 @@ Every merge to `main` builds new images and pushes them to GitHub's container re
    docker compose -f docker-compose.prod.yml --env-file prod.env up -d
    ```
 
+The production Compose stack runs `api-migrate` as a one-shot service before starting
+the API. If an Alembic migration fails, Compose leaves the API stopped. The deploy
+smoke test checks both `/health` and citizen registration, which confirms the API can
+read and write the migrated database schema.
+
 ## Get the HTTPS address
 
 ```bash

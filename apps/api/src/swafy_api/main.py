@@ -80,13 +80,15 @@ async def http_error_handler(request: Request, exc: StarletteHTTPException) -> J
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
-    details = [
-        {
-            "field": ".".join(str(part) for part in error.get("loc", ())),
-            "issue": error.get("msg", "Invalid value"),
-        }
-        for error in exc.errors()
-    ]
+    details = {
+        "fields": [
+            {
+                "field": ".".join(str(part) for part in error.get("loc", ())),
+                "issue": error.get("msg", "Invalid value"),
+            }
+            for error in exc.errors()
+        ]
+    }
     return JSONResponse(
         status_code=422,
         content=_error_payload(request, "VALIDATION_ERROR", "Request validation failed", details),

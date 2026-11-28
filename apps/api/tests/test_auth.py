@@ -38,6 +38,12 @@ def test_registration_cannot_escalate_role(client):
     )
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+    details = response.json()["error"]["details"]
+    assert isinstance(details, dict)
+    assert set(details) == {"fields"}
+    assert isinstance(details["fields"], list)
+    assert all(set(item) == {"field", "issue"} for item in details["fields"])
+    assert any(item["field"] == "body.role" for item in details["fields"])
 
 
 def test_duplicate_email_is_conflict_and_email_is_case_normalized(client):
