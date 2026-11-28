@@ -33,11 +33,9 @@ curl http://localhost:8000/health
 
 Both health probes return `{"status":"ok"}`. The API intentionally does not run migrations or create tables at startup.
 
-## Database migrations - owner action required
+## Database migrations
 
-The BE-2 issue says **only Atallah writes migrations**. Alembic is configured and all models are registered, but this package intentionally does not include an initial revision written by another contributor. See [`migrations/README.md`](migrations/README.md) and [`../../docs/BE-2-MIGRATION-HANDOFF.md`](../../docs/BE-2-MIGRATION-HANDOFF.md).
-
-After Atallah commits the initial PostGIS-aware revision, apply it from this directory:
+The initial PostGIS-aware schema is tracked in `migrations/versions/0001_initial_be2_schema.py`. Apply it from this directory after PostgreSQL with PostGIS is available:
 
 ```powershell
 $env:DATABASE_URL = "postgresql+psycopg://swafy:swafy-dev-password@localhost:5432/swafy"
@@ -45,7 +43,7 @@ alembic upgrade head
 alembic current
 ```
 
-Until that revision is applied, `/health` works but database-backed auth endpoints cannot be considered ready.
+The API does not run migrations or create tables at startup. Apply migrations as a deployment step before using database-backed auth endpoints.
 
 ## Authentication contract
 
@@ -89,7 +87,7 @@ BE-2 provides `require_worker_service` for BE-4's internal worker routes. It che
 | `CORS_ORIGINS` | Comma-separated browser origins |
 | `ENVIRONMENT` | `development`, `test`, or `production` |
 
-Production refuses placeholder or short signing/service secrets. Set `ENVIRONMENT=production` in `infra/env/api.prod.env`; the current infra example does not set this variable yet. Generate independent random secrets (at least 32 characters); never reuse the JWT secret as the worker token. Ask the infra owner to add `ENVIRONMENT=production` to the production API env example and `ENVIRONMENT=development` to the development API env example. Do not commit `.env` files.
+Production refuses placeholder or short signing/service secrets. The tracked development and production API env examples set `ENVIRONMENT` explicitly. Generate independent random secrets (at least 32 characters); never reuse the JWT secret as the worker token. Do not commit `.env` files.
 
 ## Tests
 
