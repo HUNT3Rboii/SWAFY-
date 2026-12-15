@@ -63,6 +63,16 @@ services:
         echo '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::public/*"]}]}' > /tmp/public.json
         mc anonymous set-json /tmp/public.json local/public
 
+  # One-time job: brings the database schema up to date (alembic upgrade head),
+  # then exits. The API only starts if it succeeded. Safe to run on every start.
+  migrate:
+    image: ${IMAGE_PREFIX:-ghcr.io/hunt3rboii/swafy}-api:${IMAGE_TAG:-latest}
+    env_file: env/api.prod.env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
     <<: *restart
     image: ${IMAGE_PREFIX:-ghcr.io/hunt3rboii/swafy}-api:${IMAGE_TAG:-latest}
@@ -71,6 +81,8 @@ services:
       db:
         condition: service_healthy
       minio-init:
+        condition: service_completed_successfully
+      migrate:
         condition: service_completed_successfully
 
   worker:
