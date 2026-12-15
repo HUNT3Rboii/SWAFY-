@@ -107,13 +107,19 @@ jobs:
           if docker manifest inspect "$IMAGE_PREFIX-api:$IMAGE_TAG" > /dev/null 2>&1; then
             services="$services migrate api"
             echo "API_BUILT=true" >> "$GITHUB_ENV"
+            API_BUILT=true
           fi
           docker compose -f docker-compose.prod.yml --env-file prod.env up -d $services
-          # One-time jobs: check they finished without error
-          docker compose -f docker-compose.prod.yml --env-file prod.env wait minio-init
-          if [ "${API_BUILT:-}" = "true" ]; then
-            docker compose -f docker-compose.prod.yml --env-file prod.env wait migrate
-          fi
+          # One-time jobs: check they finished without error. `docker wait` also works
+          # when the container already exited (`docker compose wait` does not find it).
+          jobs="minio-init"
+          if [ "${API_BUILT:-}" = "true" ]; then jobs="$jobs migrate"; fi
+          for job in $jobs; do
+            id=$(docker compose -f docker-compose.prod.yml --env-file prod.env ps -a -q "$job")
+            code=$(docker wait "$id")
+            if [ "$code" != "0" ]; then echo "::error::$job failed (exit $code)"; exit 1; fi
+            echo "$job: ok"
+          done
 
       - name: Smoke test
         # Every check stops the job if it fails (bash -e, pipefail).
