@@ -37,7 +37,21 @@
       ],
       "@maplibre/maplibre-react-native",
       "expo-dev-client",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "SWAFY uses the camera to take a photo of the problem you report (pothole, trash, broken light...).",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SWAFY uses your location while the app is open to place your report on the map."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -80,9 +80,27 @@ npx eas-cli@latest build --profile development --platform android
 | `src/config/env.ts` | Reads `EXPO_PUBLIC_API_BASE_URL` |
 | `src/api/client.ts` | The API client from `@swafy/api-client` (generated from the contract) and its types |
 | `src/api/auth.ts` | Register, login and logout calls |
+| `src/api/reports.ts` | Create a report and mark its photo upload as complete |
+| `src/report/` | Report flow helpers: camera + compression (`photo.ts`), GPS (`location.ts`), presigned upload (`upload.ts`), the 3 steps with retry (`submit.ts`), category labels (`categories.ts`) |
 | `src/auth/` | Who is logged in (`auth-context.tsx`) and the tokens saved in SecureStore |
 | `metro.config.js` | Lets Metro load `packages/api-client`, which is outside `apps/mobile` |
 | `eas.json` | Build profiles (development, preview, production) |
+
+## Sending a report (MOB-2)
+
+The Report tab follows the contract in three steps:
+
+1. `POST /reports` with category, GPS position and the photo's exact `size_bytes` → the API
+   answers with a presigned `upload` URL.
+2. `PUT` the photo file to `upload.url` with exactly `upload.headers` (private quarantine bucket).
+3. `POST /reports/{id}/photo/complete` → the photo safety check starts (`photo_state: pending_check`).
+
+Photos are resized (longest side 1600 px) and saved as JPEG before upload, always under 10 MB.
+If a step fails, **Try again** continues from that step instead of creating the report twice.
+
+**With the mock API:** the upload URL is the contract's example (`storage.example.com`), which
+does not exist. In development only, the app skips that PUT and fakes its progress, so the whole
+flow can be tested. With the real API the PUT is always done.
 
 ## Rules
 
