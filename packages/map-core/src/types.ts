@@ -1,4 +1,29 @@
-import type { Feature, FeatureCollection, Point } from 'geojson';
+/**
+ * Minimal GeoJSON types (RFC 7946), defined here on purpose.
+ *
+ * This package is linked into the apps with `file:`. npm does not install the
+ * dependencies of a linked package, so importing types from 'geojson' made
+ * every app that type-checks this package fail with
+ * "Cannot find module 'geojson'". These shapes are structurally identical to
+ * the ones in @types/geojson, so MapLibre accepts them as-is.
+ */
+export interface GeoPoint {
+  type: 'Point';
+  /** [longitude, latitude] */
+  coordinates: [longitude: number, latitude: number];
+}
+
+export interface GeoFeature<G, P> {
+  type: 'Feature';
+  id?: string | number;
+  geometry: G;
+  properties: P;
+}
+
+export interface GeoFeatureCollection<G, P> {
+  type: 'FeatureCollection';
+  features: GeoFeature<G, P>[];
+}
 
 /**
  * Frozen Categories from docs/contracts/enums.md
@@ -49,12 +74,12 @@ export interface MapReportProperties {
 /**
  * GeoJSON Point Feature representing a Civic Report pin on the map
  */
-export type MapReportFeature = Feature<Point, MapReportProperties>;
+export type MapReportFeature = GeoFeature<GeoPoint, MapReportProperties>;
 
 /**
  * GeoJSON FeatureCollection returned by GET /map/reports
  */
-export type MapReportCollection = FeatureCollection<Point, MapReportProperties>;
+export type MapReportCollection = GeoFeatureCollection<GeoPoint, MapReportProperties>;
 
 /**
  * Bounding box as [west, south, east, north] (minLon, minLat, maxLon, maxLat)

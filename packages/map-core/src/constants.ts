@@ -14,24 +14,24 @@ export const DEFAULT_VIEWPORT: MapViewport = {
 };
 
 /**
- * OpenStreetMap Tile Server URL.
- * Note: Free public OSM tile servers restrict heavy automated use.
- * For production, configure a custom tile provider via environment variable.
+ * OpenStreetMap raster tile URL (default for the `tileUrl` prop).
+ *
+ * Plain constant on purpose: Expo only inlines EXPO_PUBLIC_* variables and Vite
+ * only exposes import.meta.env.VITE_*, so a shared package cannot read an env
+ * variable. Each app passes its own URL through the `tileUrl` prop.
+ * Note: the free public OSM servers forbid heavy traffic; use another provider
+ * in production.
  */
-/**
- * Safe declaration for universal environment access (Node, Web, Mobile)
- */
-declare const process: { env?: Record<string, string | undefined> } | undefined;
+export const DEFAULT_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 /**
- * OpenStreetMap Tile Server URL.
- * Note: Free public OSM tile servers restrict heavy automated use.
- * For production, configure a custom tile provider via environment variable.
+ * OSM has no tiles above zoom 19. Without maxzoom on the source, MapLibre
+ * requests zoom 20 tiles and gets HTTP 400 errors.
  */
-export const DEFAULT_TILE_URL =
-  (typeof process !== 'undefined' && process.env?.MAP_TILE_URL) ||
-  'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-  
+export const TILE_MAX_ZOOM = 19;
+
+export const OSM_ATTRIBUTION = '© OpenStreetMap contributors';
+
 /**
  * Category Visual Configuration (Colours & Icon names)
  */
