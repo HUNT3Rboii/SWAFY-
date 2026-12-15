@@ -19,18 +19,30 @@ Every merge to `main` builds new images and pushes them to GitHub's container re
    ```bash
    docker login ghcr.io -u <your GitHub username>
    ```
-3. Create the config files and replace every `CHANGE_ME` (`openssl rand -base64 32` makes good passwords):
+3. Create the config files and replace every `CHANGE_ME` (`openssl rand -hex 32` makes good passwords;
+   avoid base64 ones, their `/` and `+` break `DATABASE_URL`):
    ```bash
    cd infra
    cp prod.env.example prod.env
    cp env/api.prod.env.example env/api.prod.env
    cp env/worker.prod.env.example env/worker.prod.env
    ```
-   Passwords must match between `prod.env` and `env/api.prod.env`. Ask the PM for the Gemini and Groq keys.
+   - Passwords must match between `prod.env` and `env/api.prod.env`.
+   - `JWT_SECRET` and `WORKER_SERVICE_TOKEN` must be random and at least 32 characters, or the API
+     refuses to start. `WORKER_SERVICE_TOKEN` must be the same in `api.prod.env` and `worker.prod.env`.
+   - Ask the PM for the Gemini and Groq keys.
 4. Start:
    ```bash
    docker compose -f docker-compose.prod.yml --env-file prod.env pull
    docker compose -f docker-compose.prod.yml --env-file prod.env up -d
+   ```
+   The `migrate` job updates the database first (`alembic upgrade head`); the API only starts if it
+   succeeded. If the API does not start, check: `docker compose -f docker-compose.prod.yml --env-file prod.env logs migrate api`
+5. Create the municipal admin account (only once; public sign-up always makes citizens):
+   ```bash
+   docker compose -f docker-compose.prod.yml --env-file prod.env exec \
+     -e ADMIN_EMAIL=<email> -e ADMIN_DISPLAY_NAME="<name>" -e ADMIN_PASSWORD=<12+ characters> \
+     api python -m swafy_api.scripts.create_admin
    ```
 
 ## Get the HTTPS address
@@ -55,6 +67,8 @@ The dashboard is at the same address. On the laptop itself: http://localhost:808
 docker compose -f docker-compose.prod.yml --env-file prod.env pull
 docker compose -f docker-compose.prod.yml --env-file prod.env up -d
 ```
+
+New database migrations are applied automatically before the new API starts.
 
 ## Backups
 

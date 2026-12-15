@@ -82,6 +82,18 @@ services:
       - "${MOCK_API_PORT:-4010}:4010"
 
   # Placeholder: real API (BE-2 adds apps/api/Dockerfile).
+  # One-time job: applies database migrations, then exits. The API waits for it.
+  migrate:
+    profiles: ["api"]
+    build: ../apps/api
+    env_file:
+      - path: env/api.env
+        required: false
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
     profiles: ["api"]
     build: ../apps/api
@@ -92,6 +104,8 @@ services:
       db:
         condition: service_healthy
       minio-init:
+        condition: service_completed_successfully
+      migrate:
         condition: service_completed_successfully
     ports:
       - "${API_PORT:-8000}:8000"
