@@ -37,7 +37,9 @@ def build_provider(cfg: Config) -> Provider:
     if cfg.provider == "gemini":
         if not cfg.gemini_api_key:
             raise ProviderConfigError("VISION_PROVIDER=gemini but GEMINI_API_KEY is empty")
-        raise ProviderConfigError("gemini provider not implemented yet (AI-2)")
+        from .providers.gemini import GeminiProvider
+
+        return GeminiProvider(api_key=cfg.gemini_api_key, model=cfg.gemini_model)
 
     if cfg.provider == "groq":
         if not cfg.groq_api_key:
