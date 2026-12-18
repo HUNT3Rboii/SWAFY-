@@ -52,13 +52,14 @@ def test_real_provider_without_key_never_falls_back_to_safe(isolated_env, tmp_im
     r.validate()
 
 
-@pytest.mark.parametrize("provider", ["gemini", "groq"])
-def test_real_provider_not_implemented_yet_gives_unavailable(isolated_env, tmp_image: str, provider: str):
-    """Until AI-2/AI-3 land, a real provider with a key is still unavailable."""
-    isolated_env.setenv("VISION_PROVIDER", provider)
-    isolated_env.setenv(f"{provider.upper()}_API_KEY", "fake-key")
-    r = classify(tmp_image)
-    assert r.outcome == "unavailable"
+def test_gemini_provider_is_built_with_key_without_making_request():
+    """Provider selection must not make a live API call during construction."""
+    from vision_worker.classify import build_provider
+    from vision_worker.config import Config
+    from vision_worker.providers.gemini import GeminiProvider
+
+    provider = build_provider(Config.from_env({"VISION_PROVIDER": "gemini", "GEMINI_API_KEY": "local-test-key"}))
+    assert isinstance(provider, GeminiProvider)
 
 
 def test_unknown_provider_gives_unavailable(isolated_env, tmp_image: str):

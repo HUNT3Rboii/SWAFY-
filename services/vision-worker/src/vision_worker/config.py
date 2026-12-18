@@ -16,6 +16,7 @@ from dataclasses import dataclass
 
 DEFAULT_PROVIDER = "stub"
 DEFAULT_STUB_MODE = "safe"
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 
 
 def _clean(env, key: str, default: str) -> str:
@@ -29,6 +30,7 @@ class Config:
     provider: str = DEFAULT_PROVIDER
     stub_mode: str = DEFAULT_STUB_MODE
     gemini_api_key: str = ""
+    gemini_model: str = DEFAULT_GEMINI_MODEL
     groq_api_key: str = ""
     log_level: str = "info"
 
@@ -40,6 +42,7 @@ class Config:
             provider=_clean(env, "VISION_PROVIDER", DEFAULT_PROVIDER),
             stub_mode=_clean(env, "STUB_MODE", DEFAULT_STUB_MODE),
             gemini_api_key=str(env.get("GEMINI_API_KEY", "") or "").strip(),
+            gemini_model=_clean(env, "GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
             groq_api_key=str(env.get("GROQ_API_KEY", "") or "").strip(),
             log_level=_clean(env, "LOG_LEVEL", "info"),
         )

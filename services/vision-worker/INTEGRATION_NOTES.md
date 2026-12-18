@@ -64,6 +64,11 @@ LOG_LEVEL=info
 AI-2 lands. A real provider with a missing key gives `unavailable` (fail
 closed), never `safe`.
 
+AI-2 adds `GEMINI_MODEL` (defaults to `gemini-3.8-flash`) and requires the
+runtime dependencies in this folder's `requirements.txt` when building the
+worker image. The production environment must provide `GEMINI_API_KEY` through
+the deployment secret store; do not put a real key in a committed env file.
+
 ## 3. CI pytest job (`.github/workflows/ci-services-vision-worker.yml`)
 
 The current job only echoes a message. Suggested steps (owner of `.github/`):

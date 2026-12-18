@@ -1,3 +1,5 @@
 # Runtime dependencies for the vision worker.
 # Pinned for reproducible Docker builds and CI.
 jsonschema==4.23.0
+google-genai==3.10.0
+Pillow==13.0.0

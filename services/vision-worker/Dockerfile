@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy source.
 COPY src/ ./src/
 COPY schema.json .
+COPY prompts/ ./prompts/
 
 # Create a non-root user and switch to it.
 RUN useradd --create-home --shell /bin/bash appuser
