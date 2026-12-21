@@ -7,7 +7,7 @@ import { ThemedView } from '@/components/themed-view';
  * MapLibre React Native only runs on Android and iOS.
  * The web dashboard has its own map (packages/map-web).
  */
-export function MapCheck() {
+export function ReportMap() {
   return (
     <ThemedView style={styles.container}>
       <ThemedText themeColor="textSecondary">The map is only available in the mobile app.</ThemedText>

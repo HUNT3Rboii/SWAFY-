@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { MapCheck } from '@/components/map-check';
+import { ReportMap } from '@/components/report-map';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
@@ -10,7 +10,7 @@ import { API_BASE_URL } from '@/config/env';
 export default function MapScreen() {
   return (
     <View style={styles.container}>
-      <MapCheck />
+      <ReportMap />
 
       {__DEV__ && (
         <SafeAreaView edges={['top']} style={styles.overlay} pointerEvents="none">

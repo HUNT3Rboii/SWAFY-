@@ -109,3 +109,10 @@ flow can be tested. With the real API the PUT is always done.
 - Categories and statuses come from the generated api-client, never from a hardcoded list.
   See `docs/contracts/enums.md`.
 - Never commit `.env.local` or `node_modules`.
+
+## Map tab
+
+`src/components/report-map.tsx` shows the map from `packages/map-mobile` and loads the pins with
+`GET /map/reports` for the visible area (`src/api/map.ts`). Tapping a pin opens a small detail card.
+The map packages are linked with `file:` in `package.json`; `npm install` is enough, no new
+development build is needed on Android.
