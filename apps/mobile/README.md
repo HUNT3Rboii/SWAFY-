@@ -116,3 +116,9 @@ flow can be tested. With the real API the PUT is always done.
 `GET /map/reports` for the visible area (`src/api/map.ts`). Tapping a pin opens a small detail card.
 The map packages are linked with `file:` in `package.json`; `npm install` is enough, no new
 development build is needed on Android.
+
+## After sending a report
+
+`src/components/photo-status.tsx` follows `photo_state` with `GET /reports/{id}` (checking,
+published, rejected). Once published, `category-suggestion.tsx` lets the owner accept or change the
+AI category. In development builds, "preview" links show the states the mock never returns.
