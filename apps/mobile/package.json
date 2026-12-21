@@ -6,6 +6,8 @@
     "@expo/ui": "~58.0.27",
     "@maplibre/maplibre-react-native": "^11.5.1",
     "@swafy/api-client": "file:../../packages/api-client",
+    "@swafy/map-core": "file:../../packages/map-core",
+    "@swafy/map-mobile": "file:../../packages/map-mobile",
     "@types/geojson": "^7946.0.16",
     "expo": "~58.0.23",
     "expo-constants": "~58.0.15",

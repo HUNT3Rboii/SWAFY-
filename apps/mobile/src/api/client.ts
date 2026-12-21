@@ -31,6 +31,7 @@ export type LoginRequest = Schemas['LoginRequest'];
 // Reports (MOB-2).
 export type Category = Schemas['Category'];
 export type Report = Schemas['Report'];
+export type ReportDetail = Schemas['ReportDetail'];
 export type CreateReportRequest = Schemas['CreateReportRequest'];
 export type CreateReportResponse = Schemas['CreateReportResponse'];
 export type PresignedUpload = Schemas['PresignedUpload'];

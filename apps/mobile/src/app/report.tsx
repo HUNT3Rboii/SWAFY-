@@ -15,7 +15,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { Category, Report } from '@/api/client';
 import { useAuth } from '@/auth/auth-context';
+import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 import { CategoryPicker } from '@/components/category-picker';
+import { PhotoStatus } from '@/components/photo-status';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
@@ -216,16 +218,7 @@ export default function ReportScreen() {
   if (phase.kind === 'done') {
     return (
       <Screen center>
-        <ThemedText type="subtitle" style={styles.centerText}>
-          Thank you!
-        </ThemedText>
-        <ThemedText style={styles.centerText}>
-          Your {categoryLabel(phase.report.category).toLowerCase()} report was sent.
-        </ThemedText>
-        <ThemedText themeColor="textSecondary" style={styles.centerText}>
-          We are checking the photo now. Once it is approved, your report appears on the map.
-        </ThemedText>
-        <PrimaryButton label="Report another problem" onPress={startOver} />
+        <PhotoStatus sent={phase.report} onRestart={startOver} />
       </Screen>
     );
   }
@@ -436,40 +429,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function PrimaryButton({
-  label,
-  onPress,
-  disabled,
-  loading,
-}: {
-  label: string;
-  onPress: () => void;
-  disabled?: boolean;
-  loading?: boolean;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled || loading}
-      accessibilityRole="button"
-      style={({ pressed }) => [styles.button, (pressed || disabled || loading) && styles.dimmed]}>
-      {loading ? <ActivityIndicator color="#FFFFFF" /> : <ThemedText style={styles.buttonText}>{label}</ThemedText>}
-    </Pressable>
-  );
-}
-
-function SecondaryButton({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
-  return (
-    <Pressable onPress={onPress} disabled={disabled} hitSlop={8} accessibilityRole="button">
-      {({ pressed }) => (
-        <ThemedText type="linkPrimary" style={[styles.centerText, (pressed || disabled) && styles.dimmed]}>
-          {label}
-        </ThemedText>
-      )}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -534,20 +493,6 @@ const styles = StyleSheet.create({
   },
   error: {
     color: '#E5484D',
-  },
-  button: {
-    backgroundColor: '#208AEF',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-    alignSelf: 'stretch',
-  },
-  dimmed: {
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontWeight: 700,
   },
   centerText: {
     textAlign: 'center',
